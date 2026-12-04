@@ -1,0 +1,5 @@
+dataset,features,n_features,train_rows,test_rows,cv_folds,selected_features,cv_macro_f1,accuracy,precision_macro,recall_macro,f1_macro
+red,all,11,1087,272,5,"fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, free sulfur dioxide, total sulfur dioxide, density, pH, sulphates, alcohol",0.30920149873638386,0.6066176470588235,0.2841269841269841,0.29226522394424426,0.2877221218304164
+red,selected,5,1087,272,5,"volatile acidity, citric acid, total sulfur dioxide, sulphates, alcohol",0.3277022635991112,0.5882352941176471,0.36356732244710616,0.3292349860187437,0.3406699188379414
+white,all,11,3168,793,4,"fixed acidity, volatile acidity, citric acid, residual sugar, chlorides, free sulfur dioxide, total sulfur dioxide, density, pH, sulphates, alcohol",0.2959954955789281,0.5523329129886507,0.3396435403059551,0.30309776535488464,0.30897511241547765
+white,selected,5,3168,793,4,"volatile acidity, chlorides, total sulfur dioxide, density, alcohol",0.27484781362289223,0.5296343001261034,0.29784474100690855,0.2723432694199735,0.2737624492737905

@@ -1,0 +1,51 @@
+6.5.2. Random Forest
+
+A Random Forest classifier was used to predict wine quality from physicochemical measurements. The algorithm combines decision trees trained on bootstrap samples and considers random subsets of features at each split. The scikit-learn implementation averages the class probabilities predicted by the trees and selects the class with the highest average probability.
+
+The red and white wine datasets were modeled separately, using the original quality scores as class labels. To match the supplied Decision Tree implementation, exact duplicate rows were removed in memory without modifying the original CSV files. This removed 240 red wine records and 937 white wine records, leaving 1,359 and 3,961 samples, respectively. Each dataset was divided into 80% training and 20% test data using a stratified split with a random seed of 42. Original row indices and row order were retained. The red wine split contained 1,087 training and 272 test samples; the white wine split contained 3,168 training and 793 test samples. The exported test indices were checked against an independent reproduction of the supplied Decision Tree splitting code. No scaling or outlier removal was applied.
+
+Two feature configurations were compared on the same split for each wine type. The first used all 11 physicochemical features; the second used five features selected using an ANOVA F-test. SelectKBest was included in a Pipeline so that selection was fitted only on the training portion of each cross-validation fold. After tuning, the selected pipeline was refitted on the complete training set. The final selected features matched those reported for Decision Tree: volatile acidity, citric acid, total sulfur dioxide, sulphates, and alcohol for red wine; volatile acidity, chlorides, total sulfur dioxide, density, and alcohol for white wine.
+
+The number of trees was fixed at 200 and max_features was fixed at sqrt. Grid search compared eight combinations of max_depth (12 or unlimited), min_samples_leaf (1 or 2), and class_weight (None or balanced). Each feature configuration was tuned separately using mean cross-validation Macro F1. The fold count was calculated as the smaller of five and the least frequent training-class count, producing five folds for red wine and four for white wine. StratifiedKFold used shuffling and a random seed of 42. Test data were not used for parameter tuning. The search identifies the best model within this grid rather than a globally optimal configuration.
+
+Table 1. Selected parameters and training cross-validation scores.
+Dataset | Features | Max depth | Min samples per leaf | Class weight | CV Macro F1
+Red | all | Unlimited | 2 | balanced | 0.3092
+Red | selected | 12 | 2 | balanced | 0.3277
+White | all | 12 | 2 | balanced | 0.2960
+White | selected | 12 | 2 | balanced | 0.2748
+
+Table 2. Held-out test performance.
+Dataset | Features | Accuracy | Macro Precision | Macro Recall | Macro F1
+Red | all | 0.6066 | 0.2841 | 0.2923 | 0.2877
+Red | selected | 0.5882 | 0.3636 | 0.3292 | 0.3407
+White | all | 0.5523 | 0.3396 | 0.3031 | 0.3090
+White | selected | 0.5296 | 0.2978 | 0.2723 | 0.2738
+
+For red wine, the five-feature configuration reduced accuracy from 60.66% to 58.82%, while increasing Macro F1 from 0.2877 to 0.3407. This indicates a trade-off between overall correctness and performance averaged equally across quality classes. For white wine, the five-feature configuration reduced accuracy from 55.23% to 52.96% and Macro F1 from 0.3090 to 0.2738. Among these reported test results, the selected-feature model had the higher Macro F1 for red wine, whereas the all-feature model had the higher Macro F1 for white wine. Since the configurations were tuned separately, this comparison does not isolate the effect of feature selection alone.
+
+Precision and Recall were calculated with macro averaging, giving equal weight to each quality class. Undefined class metrics were assigned zero. The differences between Accuracy and Macro F1 indicate uneven performance across quality classes. Rare quality classes provide limited evidence; in particular, the rarest white wine class contained only four training samples. These held-out results should not be used to repeatedly redesign the models.
+
+The confusion matrices show actual quality classes in rows and predicted classes in columns. Feature importance plots show the mean decrease in impurity in the fitted Random Forest models. Selected-feature plots contain only the five features retained by the final fitted selector. Impurity importance is a model-specific description, not evidence of causality, and can be influenced by feature cardinality and correlations. The ANOVA selection step, rather than these plots or test scores, determined the selected feature sets.
+
+The three highest-ranked features for red wine (all features) were alcohol (0.1459), volatile acidity (0.1303), sulphates (0.1290).
+The three highest-ranked features for red wine (selected features) were alcohol (0.2413), volatile acidity (0.2285), sulphates (0.1981).
+The three highest-ranked features for white wine (all features) were alcohol (0.1326), free sulfur dioxide (0.1190), fixed acidity (0.1046).
+The three highest-ranked features for white wine (selected features) were alcohol (0.2331), total sulfur dioxide (0.2097), density (0.2082).
+
+Figure captions (image files are in results/figures/random_forest_aligned/):
+random_forest_red_all_confusion_matrix.png: Confusion matrix for the red wine Random Forest model using all features.
+random_forest_red_all_feature_importance.png: Feature importance for the red wine Random Forest model using all features.
+random_forest_red_selected_confusion_matrix.png: Confusion matrix for the red wine Random Forest model using selected features.
+random_forest_red_selected_feature_importance.png: Feature importance for the red wine Random Forest model using selected features.
+random_forest_white_all_confusion_matrix.png: Confusion matrix for the white wine Random Forest model using all features.
+random_forest_white_all_feature_importance.png: Feature importance for the white wine Random Forest model using all features.
+random_forest_white_selected_confusion_matrix.png: Confusion matrix for the white wine Random Forest model using selected features.
+random_forest_white_selected_feature_importance.png: Feature importance for the white wine Random Forest model using selected features.
+
+These experiments replace the earlier preliminary results that retained duplicate rows. The current preprocessing, train/test split, ANOVA selection procedure, and cross-validation folds match the supplied Decision Tree code. A final comparison with other algorithms should use these same conditions and compatible software versions. No claim of superiority over Decision Tree or KNN is made here because their independently verified result tables were not part of this experiment.
+
+References:
+scikit-learn. RandomForestClassifier. https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestClassifier.html
+scikit-learn. Feature importances with a forest of trees. https://scikit-learn.org/stable/auto_examples/ensemble/plot_forest_importances.html
+Cortez, P., Cerdeira, A., Almeida, F., Matos, T., & Reis, J. (2009). Modeling wine preferences by data mining from physicochemical properties. Decision Support Systems, 47(4), 547-553. https://doi.org/10.1016/j.dss.2009.05.016
