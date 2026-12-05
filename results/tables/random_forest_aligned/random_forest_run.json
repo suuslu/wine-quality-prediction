@@ -1,0 +1,215 @@
+{
+  "status": "aligned_with_supplied_decision_tree_code",
+  "drop_exact_duplicates": true,
+  "feature_selection": "ANOVA F-test, k=5, inside CV pipeline",
+  "seed": 42,
+  "test_size": 0.2,
+  "target": "original_quality_multiclass",
+  "stratify": true,
+  "tuning": true,
+  "versions": {
+    "python": "3.11.9",
+    "pandas": "2.3.3",
+    "numpy": "2.0.2",
+    "sklearn": "1.6.1",
+    "matplotlib": "3.9.4"
+  },
+  "datasets": {
+    "red": {
+      "sha256": "eed1f222f07f0ff48153f437bffd97d2a8cc60d3158bc458ed14b0a271f9cd3f",
+      "raw_rows": 1599,
+      "shape_after_deduplication": [
+        1359,
+        12
+      ],
+      "duplicate_rows_removed": 240,
+      "cv_folds": 5,
+      "feature_vectors_in_both_partitions": 0,
+      "train_class_counts": {
+        "3": 8,
+        "4": 42,
+        "5": 461,
+        "6": 428,
+        "7": 134,
+        "8": 14
+      },
+      "test_class_counts": {
+        "3": 2,
+        "4": 11,
+        "5": 116,
+        "6": 107,
+        "7": 33,
+        "8": 3
+      },
+      "variants": {
+        "all": {
+          "features": [
+            "fixed acidity",
+            "volatile acidity",
+            "citric acid",
+            "residual sugar",
+            "chlorides",
+            "free sulfur dioxide",
+            "total sulfur dioxide",
+            "density",
+            "pH",
+            "sulphates",
+            "alcohol"
+          ],
+          "parameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": null,
+            "max_features": "sqrt",
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 200,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "best_cv_macro_f1": 0.30920149873638386
+        },
+        "selected": {
+          "features": [
+            "volatile acidity",
+            "citric acid",
+            "total sulfur dioxide",
+            "sulphates",
+            "alcohol"
+          ],
+          "parameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": "sqrt",
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 200,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "best_cv_macro_f1": 0.3277022635991112
+        }
+      }
+    },
+    "white": {
+      "sha256": "d057e60759f078ae78dee292401b4165e2a67d1cb5ccc5313c57fe0055e2a50a",
+      "raw_rows": 4898,
+      "shape_after_deduplication": [
+        3961,
+        12
+      ],
+      "duplicate_rows_removed": 937,
+      "cv_folds": 4,
+      "feature_vectors_in_both_partitions": 0,
+      "train_class_counts": {
+        "3": 16,
+        "4": 122,
+        "5": 940,
+        "6": 1430,
+        "7": 551,
+        "8": 105,
+        "9": 4
+      },
+      "test_class_counts": {
+        "3": 4,
+        "4": 31,
+        "5": 235,
+        "6": 358,
+        "7": 138,
+        "8": 26,
+        "9": 1
+      },
+      "variants": {
+        "all": {
+          "features": [
+            "fixed acidity",
+            "volatile acidity",
+            "citric acid",
+            "residual sugar",
+            "chlorides",
+            "free sulfur dioxide",
+            "total sulfur dioxide",
+            "density",
+            "pH",
+            "sulphates",
+            "alcohol"
+          ],
+          "parameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": "sqrt",
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 200,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "best_cv_macro_f1": 0.2959954955789281
+        },
+        "selected": {
+          "features": [
+            "volatile acidity",
+            "chlorides",
+            "total sulfur dioxide",
+            "density",
+            "alcohol"
+          ],
+          "parameters": {
+            "bootstrap": true,
+            "ccp_alpha": 0.0,
+            "class_weight": "balanced",
+            "criterion": "gini",
+            "max_depth": 12,
+            "max_features": "sqrt",
+            "max_leaf_nodes": null,
+            "max_samples": null,
+            "min_impurity_decrease": 0.0,
+            "min_samples_leaf": 2,
+            "min_samples_split": 2,
+            "min_weight_fraction_leaf": 0.0,
+            "monotonic_cst": null,
+            "n_estimators": 200,
+            "n_jobs": 1,
+            "oob_score": false,
+            "random_state": 42,
+            "verbose": 0,
+            "warm_start": false
+          },
+          "best_cv_macro_f1": 0.27484781362289223
+        }
+      }
+    }
+  }
+}
