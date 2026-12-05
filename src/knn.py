@@ -32,7 +32,7 @@ DATASETS = {
 }
 TABLES_DIR = ROOT / "results" / "tables"
 FIGURES_DIR = ROOT / "results" / "figures"
-RANDOM_STATE = 28
+RANDOM_STATE = 42
 TEST_SIZE = 0.20
 SELECTED_FEATURE_COUNT = 5
 K_VALUES = [1, 3, 5, 7, 9, 11, 15, 19, 25]
@@ -85,7 +85,7 @@ def plot_tuning(dataset_name: str, tuning: pd.DataFrame) -> None:
 
 
 def evaluate_dataset(dataset_name: str, csv_path: Path):
-    data = pd.read_csv(csv_path, sep=";").drop_duplicates().reset_index(drop=True)
+    data = pd.read_csv(csv_path, sep=";").drop_duplicates()
     X = data.drop(columns="quality")
     y = data["quality"]
     X_train, X_test, y_train, y_test = train_test_split(
@@ -147,13 +147,22 @@ def evaluate_dataset(dataset_name: str, csv_path: Path):
                 "cv_macro_f1": search.best_score_,
                 "test_accuracy": accuracy_score(y_test, predictions),
                 "test_precision_macro": precision_score(
-                    y_test, predictions, average="macro", zero_division=0
+                    y_test, predictions,
+                    labels=sorted(y.unique()),
+                    average="macro",
+                    zero_division=0,
                 ),
                 "test_recall_macro": recall_score(
-                    y_test, predictions, average="macro", zero_division=0
+                    y_test, predictions,
+                    labels=sorted(y.unique()),
+                    average="macro",
+                    zero_division=0,
                 ),
                 "test_macro_f1": f1_score(
-                    y_test, predictions, average="macro", zero_division=0
+                    y_test, predictions,
+                    labels=sorted(y.unique()),
+                    average="macro",
+                    zero_division=0,
                 ),
             }
         )
