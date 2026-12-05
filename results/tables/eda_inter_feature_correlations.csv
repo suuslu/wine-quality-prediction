@@ -1,0 +1,12 @@
+wine,feature_1,feature_2,pearson_r
+red,fixed acidity,pH,-0.6867
+red,fixed acidity,density,0.6702
+red,fixed acidity,citric acid,0.6674
+red,free sulfur dioxide,total sulfur dioxide,0.6672
+red,volatile acidity,citric acid,-0.5512
+red,citric acid,pH,-0.5503
+red,density,alcohol,-0.505
+white,residual sugar,density,0.8205
+white,density,alcohol,-0.7602
+white,free sulfur dioxide,total sulfur dioxide,0.6194
+white,total sulfur dioxide,density,0.5369
