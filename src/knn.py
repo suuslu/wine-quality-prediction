@@ -30,8 +30,8 @@ DATASETS = {
     "red": ROOT / "data" / "winequality-red.csv",
     "white": ROOT / "data" / "winequality-white.csv",
 }
-TABLES_DIR = ROOT / "results" / "tables"
-FIGURES_DIR = ROOT / "results" / "figures"
+TABLES_DIR = ROOT / "results" / "tables" / "knn"
+FIGURES_DIR = ROOT / "results" / "figures" / "knn"
 RANDOM_STATE = 42
 TEST_SIZE = 0.20
 SELECTED_FEATURE_COUNT = 5

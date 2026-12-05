@@ -8,10 +8,10 @@ src/random_forest.py) and color palette (src/quality_distribution.py):
   - Computes descriptive statistics, skewness, IQR outlier summaries, quality
     class distributions, feature-target correlations, and inter-feature
     multicollinearity pairs.
-  - Exports all summary tables as CSV files to results/tables/.
+  - Exports all summary tables as CSV files to results/tables/eda/.
   - Generates Matplotlib figures (quality distributions, feature histograms,
     standardized outlier boxplots, correlation heatmaps, and feature-vs-quality
-    boxplots) and saves them to results/figures/.
+    boxplots) and saves them to results/figures/eda/.
 
 Usage (from any directory):
     python src/eda.py
@@ -32,8 +32,8 @@ import matplotlib.pyplot as plt
 # ---------------------------------------------------------------------------
 ROOT = Path(__file__).resolve().parents[1]
 DATA_DIR = ROOT / "data"
-FIGURES_DIR = ROOT / "results" / "figures"
-TABLES_DIR = ROOT / "results" / "tables"
+FIGURES_DIR = ROOT / "results" / "figures" / "eda"
+TABLES_DIR = ROOT / "results" / "tables" / "eda"
 
 FIGURES_DIR.mkdir(parents=True, exist_ok=True)
 TABLES_DIR.mkdir(parents=True, exist_ok=True)
@@ -58,8 +58,8 @@ def load_deduplicated_datasets() -> tuple[pd.DataFrame, pd.DataFrame]:
         if df.isna().any().any() or not np.isfinite(df.to_numpy(dtype=float)).all():
             raise ValueError(f"Missing or non-finite values found in {label} wine dataset.")
 
-    red_clean = red_raw.drop_duplicates().reset_index(drop=True)
-    white_clean = white_raw.drop_duplicates().reset_index(drop=True)
+    red_clean = red_raw.drop_duplicates()
+    white_clean = white_raw.drop_duplicates()
 
     print(
         f"Red Wine   -> raw: {len(red_raw):,}, unique: {len(red_clean):,}, "
@@ -155,7 +155,7 @@ def build_inter_feature_correlations(red_df: pd.DataFrame, white_df: pd.DataFram
 
 
 def export_tables(red_df: pd.DataFrame, white_df: pd.DataFrame) -> None:
-    """Save all EDA summary tables to results/tables/."""
+    """Save all EDA summary tables to results/tables/eda/."""
     red_stats = build_descriptive_and_outlier_table(red_df)
     white_stats = build_descriptive_and_outlier_table(white_df)
     quality_dist = build_quality_distribution_table(red_df, white_df)
@@ -262,7 +262,7 @@ def plot_standardized_boxplots(red_df: pd.DataFrame, white_df: pd.DataFrame) -> 
         "Chlorides", "Free SO2", "Total SO2", "Density", "pH", "Sulphates", "Alcohol",
     ]
 
-    fig, axes = plt.subplots(1, 2, figsize=(11.0, 5.2), dpi=300, sharey=True)
+    fig, axes = plt.subplots(1, 2, figsize=(11.0, 5.2), dpi=300, sharey=True, sharex=True)
     for ax, df, title, color in [
         (axes[0], red_df, f"Red Wine (n = {len(red_df):,})", RED_COLOR),
         (axes[1], white_df, f"White Wine (n = {len(white_df):,})", WHITE_COLOR),
@@ -282,7 +282,6 @@ def plot_standardized_boxplots(red_df: pd.DataFrame, white_df: pd.DataFrame) -> 
         ax.axvline(0, color="#666666", linestyle=":", linewidth=0.9)
         ax.set_title(title, fontsize=11, fontweight="bold", pad=8)
         ax.set_xlabel("Standardized Value (Z-Score)", fontsize=9.5)
-        ax.set_xlim(-4.5, 11.5)
         ax.grid(axis="x", linestyle="--", alpha=0.35)
         ax.spines["top"].set_visible(False)
         ax.spines["right"].set_visible(False)

@@ -1,9 +1,14 @@
+from pathlib import Path
 import pandas as pd
 import matplotlib.pyplot as plt
 import seaborn as sns
 
-red = pd.read_csv("data/winequality-red.csv", sep=";")
-white = pd.read_csv("data/winequality-white.csv", sep=";")
+ROOT = Path(__file__).resolve().parents[1]
+FIGURES_DIR = ROOT / "results" / "figures" / "quality_distribution"
+FIGURES_DIR.mkdir(parents=True, exist_ok=True)
+
+red = pd.read_csv(ROOT / "data" / "winequality-red.csv", sep=";")
+white = pd.read_csv(ROOT / "data" / "winequality-white.csv", sep=";")
 
 sns.set_theme(style="whitegrid")
 
@@ -27,7 +32,7 @@ for df, name, color in [
     plt.tight_layout()
 
     plt.savefig(
-        f"results/figures/{name.lower()}_quality_distribution.png",
+        FIGURES_DIR / f"{name.lower()}_quality_distribution.png",
         dpi=300,
         bbox_inches="tight"
     )

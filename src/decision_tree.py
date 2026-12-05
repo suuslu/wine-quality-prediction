@@ -17,8 +17,8 @@ from sklearn.tree import DecisionTreeClassifier, plot_tree
 
 
 ROOT = Path(__file__).resolve().parents[1]
-FIGURES = ROOT / "results" / "figures"
-TABLES = ROOT / "results" / "tables"
+FIGURES = ROOT / "results" / "figures" / "decision_tree"
+TABLES = ROOT / "results" / "tables" / "decision_tree"
 SEED = 42
 
 PARAM_GRID = {
