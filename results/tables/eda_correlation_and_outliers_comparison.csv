@@ -1,0 +1,12 @@
+feature,red_corr_with_quality,white_corr_with_quality,red_iqr_outlier_pct,white_iqr_outlier_pct
+fixed acidity,0.119,-0.1246,3.02,2.68
+volatile acidity,-0.3952,-0.1907,1.4,3.36
+citric acid,0.2281,0.0071,0.07,5.63
+residual sugar,0.0136,-0.1173,9.27,0.4
+chlorides,-0.131,-0.2177,6.4,4.49
+free sulfur dioxide,-0.0505,0.0105,1.91,1.11
+total sulfur dioxide,-0.1779,-0.1834,3.31,0.35
+density,-0.1843,-0.3378,2.58,0.15
+pH,-0.0552,0.1238,2.06,1.16
+sulphates,0.2488,0.0532,4.05,2.42
+alcohol,0.4803,0.4629,0.88,0.0
