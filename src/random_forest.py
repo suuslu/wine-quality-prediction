@@ -109,8 +109,8 @@ def run(args):
     if not 0 < args.test_size < 1:
         raise ValueError("--test-size must be between 0 and 1.")
     # Separate run folders prevent preliminary and final settings being mixed.
-    tables = args.output_dir / "tables" / args.run_name
-    figures = args.output_dir / "figures" / args.run_name
+    tables = args.output_dir / "tables" / "random_forest" / args.run_name
+    figures = args.output_dir / "figures" / "random_forest" / args.run_name
     for folder in [tables, figures]:
         if folder.exists() and any(folder.iterdir()):
             raise ValueError(f"Output already contains files: {folder}. Choose a new --run-name.")
