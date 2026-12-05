@@ -1,0 +1,79 @@
+6.4. FEATURE SELECTION
+Wine Quality Prediction — Data Mining Final Project
+Author: İrem Özbilgin
+
+6.4.1. Objective
+Feature selection was applied to identify relevant physicochemical variables and investigate the effect of reducing input dimensionality on multiclass wine quality classification. Red and white wine datasets were analyzed separately.
+
+6.4.2. Data Preparation
+Exact duplicate rows were removed without modifying the original CSV files. An 80/20 stratified train-test split with random_state=42 was used.
+
+Dataset     Original  Removed  Remaining  Train  Test
+Red Wine        1599      240       1359   1087   272
+White Wine      4898      937       3961   3168   793
+
+6.4.3. Feature Evaluation Methods
+Pearson correlation measures the direction and strength of linear association with the numerical quality score. Mutual information estimates statistical dependency, including nonlinear associations. Random Forest impurity-based importance measures the contribution of variables to impurity reduction across trees. ANOVA F-test compares between-class and within-class variability for each feature.
+
+ANOVA F-test (SelectKBest with f_classif, k=5) was the primary selection method to align with the Decision Tree and Random Forest experiments. The other three methods were complementary relevance analyses. The value k=5 was fixed for methodological consistency, not optimized experimentally.
+
+All relevance scores were calculated using training data only. The Decision Tree and Random Forest pipelines fit feature selection independently within each cross-validation training fold, avoiding validation-data leakage during selection.
+
+6.4.4. Experimental Results
+The following scores were obtained from the final ANOVA-based feature selection run. An asterisk indicates a selected feature. Pearson values are signed; MI denotes mutual information; RF denotes Random Forest impurity importance.
+
+RED WINE
+Feature                  Pearson       MI       ANOVA F       p-value       RF       Selected
+alcohol                  0.472495   0.169008    80.409734    8.003301e-72   0.150862   *
+volatile acidity        -0.397074   0.054007    44.453957    8.657701e-42   0.105488   *
+sulphates                0.261085   0.073818    16.956680    3.636457e-16   0.113035   *
+total sulfur dioxide    -0.165412   0.053933    16.273450    1.679973e-15   0.103350   *
+citric acid              0.243658   0.061417    14.782937    4.768374e-14   0.072468   *
+density                 -0.184460   0.052631    10.388594    9.487766e-10   0.086122
+fixed acidity            0.119490   0.039888     4.802914    2.388122e-04   0.073937
+pH                      -0.055011   0.023052     3.988379    1.369789e-03   0.075173
+free sulfur dioxide     -0.032008   0.020052     3.855237    1.815672e-03   0.066523
+chlorides               -0.124486   0.030801     3.732912    2.349625e-03   0.081980
+residual sugar          -0.014120   0.001686     1.388507    2.259039e-01   0.071062
+
+WHITE WINE
+Feature                  Pearson       MI       ANOVA F       p-value       RF       Selected
+alcohol                  0.468330   0.162484   179.931424    1.722912e-197  0.117526   *
+density                 -0.350398   0.101623    89.477301    5.631743e-104  0.104267   *
+volatile acidity        -0.191733   0.059805    42.656587    2.582506e-50   0.094924   *
+total sulfur dioxide    -0.185490   0.050225    30.188733    2.128864e-35   0.090273   *
+chlorides               -0.213573   0.057539    29.590491    1.120683e-34   0.085131   *
+residual sugar          -0.119245   0.045950    17.145515    1.344573e-19   0.088941
+free sulfur dioxide      0.012942   0.040250    12.305620    9.756216e-14   0.096883
+pH                       0.128768   0.022899    11.599474    6.920456e-13   0.086181
+fixed acidity           -0.126605   0.000000    10.757452    7.116200e-12   0.075119
+citric acid              0.006761   0.042310     2.616670    1.563273e-02   0.080540
+sulphates                0.051221   0.022987     2.285218    3.329353e-02   0.080215
+
+Alcohol ranked first across all four methods for both datasets (using absolute Pearson correlation). Density ranked second across all four methods for white wine. Red wine residual sugar had an unadjusted ANOVA p-value of 0.2259, which does not meet the conventional 0.05 significance threshold under the test assumptions. These exploratory p-values were not adjusted for multiple comparisons, and ANOVA assumptions were not independently verified.
+
+The common selected features were alcohol, volatile acidity, and total sulfur dioxide. Sulphates and citric acid were specific to the red wine subset; density and chlorides were specific to the white wine subset. Both subsets match the selected feature names reported by the Decision Tree and Random Forest experiments.
+
+6.4.5. Impact on Classification Performance
+Reducing 11 features to 5 removed 54.55% of the input dimensions. The existing team model results yielded the following held-out test Macro F1-scores:
+
+Dataset      Model           All (11)   Selected (5)   Difference
+Red Wine     Decision Tree    0.235317    0.280834      +0.045516
+Red Wine     Random Forest    0.287722    0.340670      +0.052948
+White Wine   Decision Tree    0.235066    0.229174      -0.005892
+White Wine   Random Forest    0.308975    0.273762      -0.035213
+
+Feature selection improved observed Macro F1 for both red wine classifiers but decreased it for both white wine classifiers. This suggests that the effect of feature reduction depends on the dataset and model configuration. Because hyperparameters were tuned separately, these are comparisons of complete experimental configurations rather than an isolated causal estimate of feature selection.
+
+6.4.6. Limitations and Conclusion
+ANOVA evaluates individual features and does not directly capture feature interactions. Impurity-based importance can favor variables with more possible split points. Exact deduplication does not guarantee that identical input vectors with different labels cannot occur across partitions. The fixed value of k=5 was not optimized, statistical significance of performance differences was not established, and KNN results were not available at the time of writing. Independent repeat-run verification and visual inspection of the generated figures have not yet been documented. The results support a consistent feature selection methodology, not a claim that dimensionality reduction universally improves performance.
+
+6.4.7. Implementation and Outputs
+Implementation: src/feature_selection.py
+Tables: results/tables/red_feature_scores.csv, white_feature_scores.csv, red_selected_features.csv, white_selected_features.csv
+Figures: results/figures/ (Pearson, mutual information, ANOVA and Random Forest importance plots for each wine type)
+Execution: python src/feature_selection.py --k 5
+Environment: Python 3.13.6; exact installed package versions should be recorded from the active environment before final submission.
+
+Reference
+Cortez, P., Cerdeira, A., Almeida, F., Matos, T., & Reis, J. (2009). Wine Quality. UCI Machine Learning Repository. https://archive.ics.uci.edu/dataset/186/wine+quality
