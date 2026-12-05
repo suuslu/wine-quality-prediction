@@ -1,9 +1,9 @@
-"""KNN experiments for Section 6.5.3 of the wine quality project.
+"""KNN experiments for Section 6.7 of the wine quality project.
 
 Run from the repository root: ``python src/knn.py``.
 The experiment follows the report's shared setup: exact duplicates are removed,
 red and white wines are modeled separately, and a stratified 80/20 split with
-random_state=28 is used. Feature selection and tuning stay inside CV folds.
+random_state=42 is used. Feature selection, scaling, and tuning stay inside CV folds.
 """
 
 from pathlib import Path
