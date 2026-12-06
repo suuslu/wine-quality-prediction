@@ -8,7 +8,7 @@
   "stratify": true,
   "tuning": true,
   "versions": {
-    "python": "3.11.9",
+    "python": "3.11.18",
     "pandas": "2.3.3",
     "numpy": "2.0.2",
     "sklearn": "1.6.1",
@@ -16,7 +16,7 @@
   },
   "datasets": {
     "red": {
-      "sha256": "eed1f222f07f0ff48153f437bffd97d2a8cc60d3158bc458ed14b0a271f9cd3f",
+      "sha256": "4a402cf041b025d4566d954c3b9ba8635a3a8a01e039005d97d6a710278cf05e",
       "raw_rows": 1599,
       "shape_after_deduplication": [
         1359,
@@ -61,12 +61,12 @@
             "ccp_alpha": 0.0,
             "class_weight": "balanced",
             "criterion": "gini",
-            "max_depth": null,
+            "max_depth": 12,
             "max_features": "sqrt",
             "max_leaf_nodes": null,
             "max_samples": null,
             "min_impurity_decrease": 0.0,
-            "min_samples_leaf": 2,
+            "min_samples_leaf": 1,
             "min_samples_split": 2,
             "min_weight_fraction_leaf": 0.0,
             "monotonic_cst": null,
@@ -77,7 +77,7 @@
             "verbose": 0,
             "warm_start": false
           },
-          "best_cv_macro_f1": 0.30920149873638386
+          "best_cv_macro_f1": 0.2876054872414937
         },
         "selected": {
           "features": [
@@ -108,12 +108,12 @@
             "verbose": 0,
             "warm_start": false
           },
-          "best_cv_macro_f1": 0.3277022635991112
+          "best_cv_macro_f1": 0.32756135988425666
         }
       }
     },
     "white": {
-      "sha256": "d057e60759f078ae78dee292401b4165e2a67d1cb5ccc5313c57fe0055e2a50a",
+      "sha256": "76c3f809815c17c07212622f776311faeb31e87610d52c26d87d6e361b169836",
       "raw_rows": 4898,
       "shape_after_deduplication": [
         3961,
@@ -176,7 +176,7 @@
             "verbose": 0,
             "warm_start": false
           },
-          "best_cv_macro_f1": 0.2959954955789281
+          "best_cv_macro_f1": 0.29263870387087
         },
         "selected": {
           "features": [
@@ -207,7 +207,7 @@
             "verbose": 0,
             "warm_start": false
           },
-          "best_cv_macro_f1": 0.27484781362289223
+          "best_cv_macro_f1": 0.2748263350786848
         }
       }
     }
