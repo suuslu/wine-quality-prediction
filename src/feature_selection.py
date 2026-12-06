@@ -47,8 +47,8 @@ def analyze_features(X_train, y_train, k=5, random_state=RANDOM_STATE):
 
 def save_results(table, wine_type, output_dir):
     output_dir = Path(output_dir)
-    figures = output_dir / 'figures'
-    tables = output_dir / 'tables'
+    figures = output_dir / 'figures' / 'feature_selection'
+    tables = output_dir / 'tables' / 'feature_selection'
     figures.mkdir(parents=True, exist_ok=True)
     tables.mkdir(parents=True, exist_ok=True)
     table.to_csv(tables / f'{wine_type}_feature_scores.csv', index=False)

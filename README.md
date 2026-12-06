@@ -64,9 +64,20 @@ wine-quality-prediction/
 │   ├── random_forest.py
 │   ├── knn.py
 │   └── evaluation.py
-├── results/
+├──results/
 │   ├── figures/
+│   │   ├── decision_tree/
+│   │   ├── eda/
+│   │   ├── knn/
+│   │   ├── quality_distribution/
+│   │   └── random_forest/
+│   │       └── random_forest_aligned/
 │   └── tables/
+│       ├── decision_tree/
+│       ├── eda/
+│       ├── knn/
+│       └── random_forest/
+│           └── random_forest_aligned/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -186,7 +197,7 @@ Rapor bölümü: 6.4. Feature Selection
 
 Dosya: `decision_tree.py`
 
-Rapor bölümü: 6.5.1. Decision Tree
+Rapor bölümü: 6.6. Decision Tree
 
 ### 4. Random Forest
 
@@ -200,7 +211,7 @@ Rapor bölümü: 6.5.1. Decision Tree
 
 Dosya: `random_forest.py`
 
-Rapor bölümü: 6.5.2. Random Forest
+Rapor bölümü: 6.8. Random Forest
 
 ### 5. K-Nearest Neighbors (KNN)
 
@@ -215,7 +226,7 @@ Rapor bölümü: 6.5.2. Random Forest
 
 Dosya: `knn.py`
 
-Rapor bölümü: 6.5.3. K-Nearest Neighbors (KNN)
+Rapor bölümü: 6.7. K-Nearest Neighbors (KNN)
 
 ## GitHub Üzerinden Nasıl Çalışacağız?
 
@@ -261,8 +272,8 @@ git push -u origin eda
 - Orijinal dataset dosyalarını değiştirmeyelim.
 - Kodlarda anlaşılır değişken isimleri kullanalım.
 - Gerekli yerlerde yorum satırları ekleyelim.
-- Oluşturduğumuz grafikleri results/figures klasörüne kaydedelim.
-- Analiz ve sonuç tablolarını results/tables klasörüne ekleyelim.
+- Grafikleri `results/figures/` altında ilgili analiz veya algoritma klasörüne kaydedelim.
+- Sonuç tablolarını `results/tables/` altında ilgili analiz veya algoritma klasörüne ekleyelim.
 - Commit mesajlarında ne yaptığımızı belirtelim.
 - Model karşılaştırmalarında ortak preprocessing ve evaluation standartlarını kullanalım.
 - Feature selection ve scaling işlemlerinde data leakage oluşmamasına dikkat edelim.
@@ -272,15 +283,32 @@ Sadece çalışan bir kod elde etmek yerine, kullandığımız yöntemlerin mant
 
 ## Model Evaluation
 
-Modelleri karşılaştırırken aşağıdaki metrikleri kullanmayı planlıyoruz:
+Model performanslarını karşılaştırmak için aşağıdaki metrikleri kullanıyoruz:
 
 - Accuracy
-- Precision
-- Recall
+- Macro Precision
+- Macro Recall
 - Macro F1-score
 - Confusion Matrix
 
-Algoritmaları aynı eğitim ve test verileri üzerinde değerlendireceğiz. Detaylı deney koşulları ortak metodoloji belirlendikten sonra buraya eklenecek.
+### Ortak Deney Koşulları
+
+- Red ve white wine datasetleri ayrı değerlendiriliyor.
+- Exact duplicate kayıtlar kaldırılıyor.
+- Quality değerleri orijinal sınıflarıyla korunuyor.
+- Training set: %80
+- Test set: %20
+- Stratified train-test split
+- Random state: 42
+- Red wine: 5-fold cross-validation
+- White wine: 4-fold cross-validation
+- Feature selection: ANOVA F-test (Top 5)
+- Hyperparameter selection: Macro F1-score
+- Feature selection, cross-validation pipeline içerisinde uygulanıyor.
+- KNN için feature scaling etkisi ayrıca inceleniyor.
+- Outlier kayıtlar analiz ediliyor ancak datasetlerden çıkarılmıyor.
+
+Modeller tüm feature'lar ve seçilmiş feature'lar kullanılarak karşılaştırılıyor.
 
 ## Proje Durumu
 
