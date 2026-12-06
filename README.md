@@ -310,6 +310,30 @@ Model performanslarını karşılaştırmak için aşağıdaki metrikleri kullan
 
 Modeller tüm feature'lar ve seçilmiş feature'lar kullanılarak karşılaştırılıyor.
 
+### Feature Selection (Rapor 6.4)
+
+`python src/feature_selection.py --k 5` komutu, duplicate kayıtlar kaldırıldıktan
+sonra modellerle aynı stratified %80/%20 ayrımı ve `random_state=42` ile yalnızca
+eğitim verisi üzerinde ANOVA F-test skorlarını hesaplar. En yüksek F-skoruna sahip
+beş özellik seçilir; p-değeri için ayrıca bir eleme eşiği kullanılmaz. Beş sayısı
+ortak deney koşuludur, optimize edilmiş özellik sayısı değildir.
+
+- Red: alcohol, volatile acidity, sulphates, total sulfur dioxide, citric acid.
+- White: alcohol, density, volatile acidity, total sulfur dioxide, chlorides.
+
+Kod, `results/tables/feature_selection/` altında her veri seti için bir skor tablosu
+ve bir seçilen özellik listesi; `results/figures/feature_selection/` altında ise
+birer ANOVA sıralama grafiği üretir. Bu çıktılar tam eğitim kümesinin özetidir.
+Model kodları CSV listelerinden ön seçim yapmaz; ANOVA seçimini her CV eğitim
+katında pipeline içinde yeniden öğrenir ve en iyi pipeline'ı tam eğitim
+kümesinde yeniden fit eder. Test verisi seçime dahil edilmez.
+
+6.4 bölümü yaklaşık 1–2 sayfada yöntem ve gerekçeyi, eğitim verisiyle seçim
+prosedürünü, seçilen özellikleri ve kısa bir sınırlılık açıklamasını kapsar.
+Pearson korelasyonları EDA'da, modelin feature importance değerleri Random Forest
+bölümünde; Accuracy/Macro F1 karşılaştırmaları ve literatürle performans
+karşılaştırması ise model sonuçlarından sonraki sonuçlar/tartışma bölümünde ele alınır.
+
 ## Proje Durumu
 
 ### Tamamlananlar
