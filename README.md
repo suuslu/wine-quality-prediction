@@ -79,6 +79,7 @@ wine-quality-prediction/
 ├── requirements.txt
 ├── .gitignore
 └── README.md
+
 - data/: Dataset dosyaları
 - src/: Python kodları
 - results/figures/: Oluşturduğumuz grafikler
